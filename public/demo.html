@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAMSEE | Customer Operations Demo</title>
+<meta name="description" content="Explore a sample VAMSEE customer operations workflow: triage, response drafting, escalation and reporting.">
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e7eaf0;--orange:#f47b35;--blue:#2456a6;--bg:#f5f7fb;--green:#16865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+header{background:#111827;color:white;padding:18px max(22px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{font-size:22px;font-weight:850;letter-spacing:2px}.brand span{color:var(--orange)}.tag{font-size:11px;color:#cbd5e1;letter-spacing:1.5px}
+a{color:inherit}.toplink{color:#fff;text-decoration:none;border:1px solid #536071;padding:9px 13px;border-radius:9px;font-size:13px}
+main{max-width:1120px;margin:36px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--orange);font-weight:800;font-size:11px;letter-spacing:1.8px}.intro h1{font-size:clamp(27px,4vw,39px);line-height:1.12;margin:8px 0}.intro p{color:var(--muted);max-width:640px;margin:0}.pill{background:#fff4ed;color:#b95118;padding:7px 11px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.metric,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 18px #1c2b4410}.metric{padding:17px}.metric b{font-size:27px;display:block}.metric span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{padding:20px}.panel h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin-bottom:17px}.ticket{border:1px solid var(--line);border-radius:12px;padding:15px}.tickethead{display:flex;justify-content:space-between;gap:10px}.ticketid{font-size:12px;color:var(--muted)}.status{background:#fff1dc;color:#965b00;padding:4px 8px;border-radius:30px;font-size:11px;font-weight:800;height:max-content}.customer{font-weight:750;margin:12px 0 2px}.muted{color:var(--muted);font-size:13px}.quote{background:#f7f8fb;border-left:3px solid var(--orange);padding:12px;border-radius:7px;margin:13px 0;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}select,button{font:inherit}select{width:100%;border:1px solid #d9dee8;border-radius:9px;padding:10px;background:white;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:var(--orange);color:#fff}.secondary{background:#edf2fa;color:#243d69}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.reply{background:#f5f8ff;border:1px solid #dce6f7;border-radius:11px;padding:14px;margin-top:14px}.reply strong{display:block;font-size:12px;color:#315b9b;margin-bottom:7px}.reply p{margin:0;font-size:14px}
+.timeline{display:grid;gap:13px;margin-top:15px}.step{display:flex;gap:11px;align-items:flex-start}.dot{width:25px;height:25px;border-radius:50%;background:#edf2fa;color:#315b9b;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}.step b{font-size:13px}.step p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.result{margin-top:15px;padding:12px;border-radius:10px;background:#eef8f3;color:#176747;font-size:13px;display:none}.result.show{display:block}
+footer{max-width:1120px;margin:22px auto 40px;padding:0 20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.fields{grid-template-columns:1fr}header{padding:16px 20px}}
+</style></head>
+<body>
+<header><div><div class="brand">VAM<span>SEE</span></div><div class="tag">INTELLIGENT OPERATIONS. SEAMLESS SUPPORT.</div></div><a class="toplink" href="/">Visit main website ↗</a></header>
+<main>
+<section class="intro"><div><div class="eyebrow">INTERACTIVE PRODUCT WALKTHROUGH</div><h1>See customer operations in action.</h1><p>A sample workflow showing how VAMSEE can help teams organise enquiries, prepare consistent replies, flag escalations and improve operational visibility.</p></div><div class="pill">ILLUSTRATIVE DEMO · NO LIVE CUSTOMER DATA</div></section>
+<section class="metrics">
+<div class="metric"><b>128</b><span>Sample tickets processed</span></div><div class="metric"><b>12</b><span>Open cases</span></div><div class="metric"><b>04</b><span>Escalations flagged</span></div><div class="metric"><b>94%</b><span>Illustrative SLA attainment</span></div>
+</section>
+<section class="layout">
+<div class="panel"><h2>Customer ticket</h2><div class="sub">Example case · D2C / SaaS / service operations adaptable</div>
+<div class="ticket"><div class="tickethead"><div><div class="ticketid">CASE #VM-1048 · ORDER #ORD-8821</div><div class="customer">Ananya Sharma</div><div class="muted">Customer enquiry · Received 10:42 AM</div></div><span class="status" id="status">Needs triage</span></div>
+<div class="quote">“My order has not arrived. The tracking page has not updated for three days. Please help.”</div>
+<div class="fields"><div><label for="category">Issue category</label><select id="category"><option>Delivery delay</option><option>Refund request</option><option>Product complaint</option><option>Account enquiry</option><option>Billing question</option></select></div><div><label for="priority">Priority</label><select id="priority"><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+<div class="actions"><button class="primary" id="classify">Classify & prepare reply</button><button class="secondary" id="reset">Reset demo</button></div>
+<div class="reply" id="reply" hidden><strong>AI-ASSISTED RESPONSE DRAFT · HUMAN REVIEW REQUIRED</strong><p id="replytext"></p><div class="actions"><button class="secondary" id="approve">Mark draft approved</button><button class="secondary" id="escalate">Flag escalation</button></div></div>
+<div class="result" id="result" role="status"></div></div>
+</div>
+<div class="panel"><h2>Workflow visibility</h2><div class="sub">A structured operating process—not a black box</div>
+<div class="timeline">
+<div class="step"><div class="dot">1</div><div><b>Capture & categorise</b><p>Bring enquiries into a consistent queue and assign an issue type.</p></div></div>
+<div class="step"><div class="dot">2</div><div><b>Prioritise & route</b><p>Identify urgent, ageing or sensitive cases for the right owner.</p></div></div>
+<div class="step"><div class="dot">3</div><div><b>Prepare a response</b><p>Generate a suggested reply for a human to review and send.</p></div></div>
+<div class="step"><div class="dot">4</div><div><b>Track resolution</b><p>Record follow-ups, pending actions and escalation status.</p></div></div>
+<div class="step"><div class="dot">5</div><div><b>Report & improve</b><p>Review recurring issues, SLA trends and process bottlenecks.</p></div></div>
+</div>
+<div class="reply" style="margin-top:22px"><strong>WHERE VAMSEE CAN HELP</strong><p>Customer support operations · Logistics and delivery follow-ups · Back-office process support · CRM/helpdesk workflows · Practical automation and reporting.</p></div>
+</div>
+</section>
+<section class="panel" style="margin-top:16px"><h2>Discuss a focused pilot</h2><div class="sub">Start with one workflow, agree measurable deliverables, and review the outcome before expanding.</div><div class="actions"><a class="primary" style="text-decoration:none;display:inline-block" href="mailto:vibhorjmd@gmail.com?subject=VAMSEE%20pilot%20discussion&body=Hello%20Vibhor%2C%0A%0AI%27d%20like%20to%20discuss%20a%20focused%20VAMSEE%20pilot.%0A%0AWorkflow%20of%20interest%3A%0A">Request a pilot discussion ↗</a><a class="secondary" style="text-decoration:none;display:inline-block" href="https://wa.me/917210563739?text=Hello%20VAMSEE%2C%20I%27d%20like%20to%20discuss%20a%20pilot.">WhatsApp VAMSEE ↗</a></div></section>
+</main>
+<footer><span>© VAMSEE · Technology & AI Solutions</span><span>Sample metrics and interactions are illustrative. No live integrations or customer messages are connected on this page.</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+$('classify').addEventListener('click',()=>{const cat=$('category').value,pri=$('priority').value;$('status').textContent='Classified · '+pri;$('reply').hidden=false;$('replytext').textContent=cat==='Refund request'?'Hello Ananya, thank you for contacting us. We have noted your refund request and will review the order details. Our team will share the next update after verification.':cat==='Product complaint'?'Hello Ananya, we are sorry to hear about your experience. We have recorded the concern and will review it with the relevant team before updating you.':'Hello Ananya, we’re sorry for the inconvenience. We have noted your '+cat.toLowerCase()+' and will check the latest status with the relevant team. We’ll share an update as soon as it is confirmed. Thank you for your patience.';$('result').className='result';$('result').textContent='Case classified as '+cat+' with '+pri.toLowerCase()+' priority. Suggested next action: verify details and assign an owner.';});
+$('approve').addEventListener('click',()=>{$('result').className='result show';$('result').textContent='Draft marked approved in this demo. No customer message was sent.';});
+$('escalate').addEventListener('click',()=>{$('status').textContent='Escalation flagged';$('result').className='result show';$('result').textContent='Escalation flag added in this demo. A real workflow would notify the assigned operations owner.';});
+$('reset').addEventListener('click',()=>{ $('category').selectedIndex=0;$('priority').selectedIndex=0;$('reply').hidden=true;$('status').textContent='Needs triage';$('result').className='result';$('result').textContent='';});
+</script></body></html>
