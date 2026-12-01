@@ -361,6 +361,28 @@ Return only JSON.`;
         .bind(organizationId, cutoff).run();
       return json({ ok: true, escalated: result.meta.changes || 0, checked_at: now.toISOString() });
     }
+    if (request.method === "GET" && url.pathname === "/api/calls") {
+      const result = await env.DB.prepare(`SELECT id,ticket_id,customer_name,phone_number,outcome,notes,created_at FROM call_logs WHERE organization_id=? ORDER BY created_at DESC LIMIT 200`).bind(organizationId).all();
+      return json({ calls: result.results || [] });
+    }
+    if (request.method === "POST" && url.pathname === "/api/calls") {
+      if (!canOperate) return json({ error: "Your role cannot log calls." }, 403);
+      let b; try { b = await request.json(); } catch { return json({ error: "Invalid JSON." }, 400); }
+      const ticketId = String(b.ticket_id || "").trim();
+      const outcome = String(b.outcome || "").trim().toUpperCase();
+      const notes = String(b.notes || "").trim();
+      if (!ticketId || ticketId.length > 120 || !["CONNECTED","NO_ANSWER","BUSY","CALLBACK_REQUESTED","VOICEMAIL"].includes(outcome) || notes.length > 1500)
+        return json({ error: "Select a ticket, a valid call outcome, and keep notes under 1,500 characters." }, 400);
+      const ticket = await env.DB.prepare("SELECT id,customer_name,customer_phone FROM tickets WHERE id=? AND organization_id=?").bind(ticketId,organizationId).first();
+      if (!ticket) return json({ error: "Ticket not found in this workspace." }, 404);
+      if (!ticket.customer_phone) return json({ error: "Add a customer phone number to this ticket before logging a call." }, 400);
+      const id = "call_" + crypto.randomUUID(), now = new Date().toISOString();
+      await env.DB.prepare("INSERT INTO call_logs(id,organization_id,ticket_id,customer_name,phone_number,outcome,notes,created_by,created_at) VALUES(?,?,?,?,?,?,?,?,?)")
+        .bind(id,organizationId,ticket.id,ticket.customer_name,ticket.customer_phone,outcome,notes,p?.user_id||null,now).run();
+      await env.DB.prepare("INSERT INTO audit_logs(id,organization_id,actor_user_id,action,resource_type,resource_id,metadata_json) VALUES(?,?,?,'call.logged','ticket',?,?)")
+        .bind("aud_"+crypto.randomUUID(),organizationId,p?.user_id||null,ticket.id,JSON.stringify({call_id:id,outcome})).run();
+      return json({ ok: true, id, created_at: now }, 201);
+    }
     if (request.method === "GET" && url.pathname === "/api/tickets") {
       const status = url.searchParams.get("status");
       const priority = url.searchParams.get("priority");
