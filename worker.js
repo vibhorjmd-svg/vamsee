@@ -380,6 +380,8 @@ Return only JSON.`;
       const required = ["id","customer_name","tracking_number","issue_type","priority","assigned_queue","next_action","customer_reply"];
       if (required.some(k => typeof t[k] !== "string" || !t[k].trim())) return json({ error: "Missing required ticket fields." }, 400);
       if (!["HIGH","MEDIUM","NORMAL"].includes(t.priority)) return json({ error: "Invalid priority." }, 400);
+      const customerPhone = String(t.customer_phone || '').trim();
+      if (customerPhone && !/^\\+?[0-9][0-9 ()-]{5,20}$/.test(customerPhone)) return json({ error: 'Enter a valid customer phone number, including country code.' }, 400);
       const now = new Date().toISOString();
       let lastTrackingAt = null;
       if (t.last_tracking_at != null && t.last_tracking_at !== "") {
@@ -389,9 +391,9 @@ Return only JSON.`;
         lastTrackingAt = new Date(t.last_tracking_at).toISOString();
       }
       await env.DB.prepare(`INSERT INTO tickets
-        (id, organization_id, customer_name, tracking_number, issue_type, message, priority, assigned_queue, next_action, status, customer_reply, created_at, updated_at, last_tracking_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'OPEN', ?, ?, ?, ?)`)
-        .bind(t.id,organizationId,t.customer_name,t.tracking_number,t.issue_type,t.message || "",t.priority,t.assigned_queue,t.next_action,t.customer_reply,now,now,lastTrackingAt).run();
+        (id, organization_id, customer_name, customer_phone, tracking_number, issue_type, message, priority, assigned_queue, next_action, status, customer_reply, created_at, updated_at, last_tracking_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'OPEN', ?, ?, ?, ?)`)
+        .bind(t.id,organizationId,t.customer_name,customerPhone || null,t.tracking_number,t.issue_type,t.message || "",t.priority,t.assigned_queue,t.next_action,t.customer_reply,now,now,lastTrackingAt).run();
       return json({ ok: true, id: t.id }, 201);
     }
 
