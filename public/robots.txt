@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /desk
+Disallow: /desk.html
+Disallow: /workspace
+Disallow: /signup
+Disallow: /accept-invite
+Sitemap: https://black-smoke-f08f.vibhorjmd.workers.dev/sitemap.xml
