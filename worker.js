@@ -381,7 +381,7 @@ Return only JSON.`;
       if (required.some(k => typeof t[k] !== "string" || !t[k].trim())) return json({ error: "Missing required ticket fields." }, 400);
       if (!["HIGH","MEDIUM","NORMAL"].includes(t.priority)) return json({ error: "Invalid priority." }, 400);
       const customerPhone = String(t.customer_phone || '').trim();
-      if (customerPhone && !/^\\+?[0-9][0-9 ()-]{5,20}$/.test(customerPhone)) return json({ error: 'Enter a valid customer phone number, including country code.' }, 400);
+      if (customerPhone && !/^\+?[0-9][0-9 ()-]{5,20}$/.test(customerPhone)) return json({ error: 'Enter a valid customer phone number, including country code.' }, 400);
       const now = new Date().toISOString();
       let lastTrackingAt = null;
       if (t.last_tracking_at != null && t.last_tracking_at !== "") {
