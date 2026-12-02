@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /app.html
 Disallow: /desk
 Disallow: /desk.html
 Disallow: /workspace
